@@ -79,8 +79,8 @@ No build tools or dependencies are required:
 | Name | GitHub | Role / Track |
 |---|---|---|
 | **Kareem Alaa** | [@Kimobest](https://github.com/Kimobest) | Repository Owner · ECU Data Science (Group 1) |
-| **Mostafa Ashraf** (`Sastafino`) | [@Mostafa-Ashraf-Elshahawy](https://github.com/Mostafa-Ashraf-Elshahawy) | Collaborator · ECU Data Science (Group 1) |
-| **Youssef Abdellatef** | [@yousefgm1](https://github.com/yousefgm1) | Collaborator · ECU Data Science (Group 1) |
+| **Mostafa Ashraf** (`Sastafino`) | [@Mostafa-Ashraf-Elshahawy](https://github.com/Mostafa-Ashraf-Elshahawy) | Team Leader · ECU Data Science (Group 1) |
+| **Youssef Abdellatef** | [@yousefgm1](https://github.com/yousefgm1) | Team Member · ECU Data Science (Group 1) |
 | **Abdelrahman Amin** | [@AbdelrahmanCoder](https://github.com/AbdalrahmanCoder) | Team Member · ECU Data Science (Group 1) |
 | **Adham Nafady Ezzldin** | — | Team Member · ECU Data Science (Group 1) |
 
