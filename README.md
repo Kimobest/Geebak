@@ -13,7 +13,7 @@
 
 ---
 
-## What `Geebak.html` Does
+## What Geebak Does
 
 - **Instant Arabic ↔ English Toggle:** Header language switch flips the entire UI between Arabic (`dir="rtl"`) and English (`dir="ltr"`), including numbers, EGP labels, SVG charts, quiz questions, badges, micro-lessons, and clipboard summaries. Supports URL hash presets (`#lang=en`, `#lang=ar`) and saves preferences locally.
 - **5-Step Guided Journey:**
