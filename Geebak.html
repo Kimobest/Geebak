@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جيبك | Geebak</title>
+<style>
+:root{--ink:#0b1b2b;--ink2:#5b6b7b;--bg:#f4f7f6;--card:#fff;--g:#0f9d6b;--g2:#0a7a52;--gold:#d9a521;--red:#d6455d;--line:#e3e9e7;--navy:#0b2a3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,"DejaVu Sans",Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#0b2a3d,#0b4a45);color:#fff;padding:18px 24px 0}
+.top{max-width:1040px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800}
+.logo i{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#2ee6a6,#0f9d6b);display:grid;place-items:center;color:#06281c;font-style:normal;font-size:22px}
+.logo small{font-weight:500;font-size:13px;opacity:.75;margin-inline-start:6px}
+.hdr-actions{display:flex;align-items:center;gap:8px}
+.tag{font-size:13px;background:rgba(255,255,255,.12);padding:5px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.18);color:#fff;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.2s}
+.tag:hover{background:rgba(255,255,255,.22)}
+.tag.langbtn{background:rgba(46,230,166,.18);border-color:rgba(46,230,166,.45);color:#eafff7;font-weight:700}
+.tag.langbtn:hover{background:rgba(46,230,166,.28)}
+.tag svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.steps{max-width:1040px;margin:18px auto 0;display:flex;gap:6px}
+.steps button{flex:1;background:none;border:0;color:#9fc4bb;padding:12px 4px 14px;font:inherit;font-size:14px;border-bottom:4px solid rgba(255,255,255,.15);cursor:pointer}
+.steps button b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.15);margin-inline-end:6px;font-size:12px}
+.steps button.on{color:#fff;border-color:#2ee6a6}.steps button.on b{background:#2ee6a6;color:#06281c}
+.steps button.done{color:#d6efe7;border-color:#1a8a68}
+main{max-width:1040px;margin:26px auto 60px;padding:0 20px}
+.screen{display:none}.screen.on{display:block}
+h1{font-size:34px;line-height:1.35;margin:0 0 6px}
+h2{font-size:26px;margin:0 0 4px}
+.sub{color:var(--ink2);font-size:17px;margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 6px 24px rgba(11,42,61,.05)}
+.grid{display:grid;gap:18px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+label.f{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
+.inp{display:flex;align-items:center;border:2px solid var(--line);border-radius:16px;padding:6px 16px;background:#fbfdfc;gap:8px}
+.inp:focus-within{border-color:var(--g)}
+.inp input{border:0;background:none;font:inherit;font-size:34px;font-weight:800;width:100%;outline:none;color:var(--ink);text-align:right;direction:ltr}
+html[dir=ltr] .inp input{text-align:left}
+.inp span{color:var(--ink2);font-weight:700;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--g);direction:ltr}
+.big{font-size:44px;font-weight:800;color:var(--g2);line-height:1.2}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--g)}
+.btn{background:linear-gradient(135deg,#12b57c,#0a8d60);color:#fff;border:0;border-radius:16px;padding:15px 34px;font:inherit;font-size:19px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(15,157,107,.3)}
+.btn.sec{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.nav{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
+.goalbox{background:linear-gradient(135deg,#eaf8f2,#fff8e6);border-radius:18px;padding:18px 22px;margin-top:18px;font-size:19px}
+.goalbox b{color:var(--g2)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.kpi small{color:var(--ink2);display:block}.kpi .v{font-size:30px;font-weight:800}
+.pos{color:var(--g2)}.neg{color:var(--red)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.lg{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;cursor:pointer;background:#fff;font-family:inherit}
+.lg i{width:12px;height:12px;border-radius:4px}.lg.off{opacity:.35}
+svg text{font-family:inherit}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:13px;color:var(--ink2);font-weight:600;text-align:start;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td.n{font-weight:700;direction:ltr;text-align:right}
+html[dir=ltr] td.n{text-align:left}
+.badge{font-size:11px;border-radius:99px;padding:2px 9px;font-weight:700;margin-inline-start:6px;white-space:nowrap;display:inline-block}
+.b-real{background:#dcf5ea;color:#0a6a47}.b-ill{background:#fdeccb;color:#8a5a00}.b-no{background:#fbdde2;color:#a02039}.tog{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:19px;font-weight:700;cursor:pointer}.tog input{width:24px;height:24px;accent-color:var(--g)}.shnote{background:#eef7f2;border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:15px}.shl{margin:10px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink2)}.shl li{margin:4px 0}
+.lesson{background:#0b2a3d;color:#e9f7f2;border-radius:22px;padding:24px 28px;margin-top:18px;position:relative;overflow:hidden}
+.lesson h3{margin:0 0 6px;color:#2ee6a6;font-size:15px;letter-spacing:.3px}
+.lesson p{margin:0;font-size:19px}
+.lesson .q{margin-top:12px;font-size:15px;color:#a9d6c9}
+.quiz .qq{margin-bottom:22px}
+.quiz .qt{font-size:20px;font-weight:700;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{border:2px solid var(--line);border-radius:16px;padding:14px;background:#fff;font:inherit;font-size:16px;cursor:pointer;text-align:start}
+.opt.on{border-color:var(--g);background:#eaf8f2;font-weight:700}
+.prog{direction:rtl;height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:22px}.prog div{height:100%;background:var(--g);transition:.3s}
+html[dir=ltr] .prog{direction:ltr}
+.profile{display:flex;gap:22px;align-items:center;background:linear-gradient(135deg,#0b2a3d,#0b4a45);color:#fff;border-radius:22px;padding:24px 30px;margin-bottom:18px}
+.profile .ic{font-size:54px}.profile h2{margin:0;font-size:32px}.profile p{margin:4px 0 0;opacity:.85}
+.rank{display:grid;gap:10px}
+.rk{display:grid;grid-template-columns:44px minmax(150px,220px) 1fr 70px;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.rk.top1{border:2px solid var(--g);background:#f1fbf6}
+.rk .no{font-weight:800;font-size:22px;color:var(--g2)}
+.bar{direction:rtl;height:14px;background:#eef2f1;border-radius:9px;overflow:hidden}.bar div{height:100%;background:linear-gradient(90deg,#2ee6a6,#0f9d6b);border-radius:9px}
+html[dir=ltr] .bar{direction:ltr}
+html[dir=ltr] .bar div{background:linear-gradient(90deg,#0f9d6b,#2ee6a6)}
+.pick{background:#fff;border:2px solid var(--g);border-radius:22px;padding:26px;margin-top:18px}
+.pick h3{margin:0 0 6px;font-size:26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.two div{border-radius:16px;padding:14px 18px;font-size:16px}
+.two .y{background:#eaf8f2}.two .t{background:#fff3e0}
+.foot{margin-top:30px;color:var(--ink2);font-size:13px;line-height:1.8}
+.src{font-size:12px;color:var(--ink2);margin-top:8px}
+details{margin-top:14px;font-size:14px;color:var(--ink2)}summary{cursor:pointer;font-weight:700;color:var(--ink)}
+@media(max-width:760px){.g3,.g2,.kpis,.opts,.two{grid-template-columns:1fr}.rk{grid-template-columns:34px 1fr 54px}.rk .bar{grid-column:1/-1;order:5}h1{font-size:26px}.steps button{font-size:11px}.steps button b{display:none}.card{padding:18px}.tw{overflow-x:auto}}
+
+.ci{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;flex:none;vertical-align:middle;margin-inline-end:8px}
+.ci svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tog{background:#f3f9f6;border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.err{color:var(--red)}.goalbox.bad{background:#fdecef}
+.hero{background:linear-gradient(135deg,#0b2a3d,#0b4a45);color:#fff;border-radius:26px;padding:34px 28px;margin-bottom:18px}
+.hero h1{font-size:36px;margin:0 0 10px}.hero p{font-size:19px;margin:0;opacity:.9}
+.hero .ic2{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#2ee6a6,#0f9d6b);display:grid;place-items:center;color:#06281c;font-size:34px;font-weight:800;margin-bottom:18px}
+.feat{display:grid;gap:12px;margin:0 0 18px}.feat div{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px;font-size:17px}
+.feat .ci{width:44px;height:44px;background:#eaf8f2;color:var(--g2)}.feat .ci svg{width:24px;height:24px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:16px}.dots i{width:8px;height:8px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--g);width:22px}
+.lastc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:18px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.lastc small{color:var(--ink2);display:block}.lastc b{font-size:19px}
+.btn.sm{padding:9px 20px;font-size:15px;box-shadow:none}
+.act{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.act ol{margin:8px 0 14px;padding-inline-start:22px;font-size:16px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0b2a3d;color:#fff;padding:12px 22px;border-radius:14px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:9}.toast.on{opacity:1}
+body[data-mode=w] .steps{display:none}body[data-mode=w] header{padding-bottom:18px}
+.about h3{margin:22px 0 4px;font-size:19px}.about p,.about li{font-size:16px;color:#2c3e50}
+@media(max-width:760px){
+ header{padding:14px 14px 0}.logo{font-size:22px}.tag{font-size:12px;padding:4px 10px}.steps{margin-top:10px}.steps button{padding:8px 2px 10px;font-size:0}.steps button.on{font-size:12px}.steps button b{display:inline-grid;margin:0}.steps button.on b{margin-inline-end:5px}
+ main{margin-top:16px;padding:0 14px}h1{font-size:25px}h2{font-size:22px}.sub{font-size:15px}.hero{padding:26px 20px}.hero h1{font-size:28px}
+ .inp input{font-size:28px}.big{font-size:34px}.btn{padding:14px 22px;font-size:17px}.nav{flex-direction:column-reverse}.nav .btn{width:100%}
+ .kpi .v{font-size:25px}.kpis{gap:10px}.goalbox{font-size:16px}
+ .tw table,.tw tbody,.tw tr,.tw td{display:block}.tw thead{display:none}
+ .tw tr{border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:12px}
+ .tw td{display:flex;justify-content:space-between;gap:10px;border:0;padding:5px 0;white-space:normal;font-size:15px}
+ html[dir=ltr] .tw td.n{text-align:right}
+ .tw td::before{content:attr(data-label);color:var(--ink2);font-size:13px;font-weight:600}
+ .tw td.nm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:17px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:4px}.tw td.nm::before{content:none}
+ .rk{grid-template-columns:34px 1fr 50px;padding:10px 12px}.profile{padding:18px;gap:14px}.profile .ic{font-size:40px}.profile h2{font-size:24px}
+ .lesson{padding:18px}.lesson p{font-size:17px}.pick{padding:18px}.pick h3{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo" id="logoBox"><i>ج</i><span>جيبك</span><small>Geebak</small></div>
+  <div class="hdr-actions">
+   <button class="tag" id="aboutBtn" data-go="about">عن جيبك</button>
+   <button class="tag langbtn" id="langBtn" type="button" aria-label="Switch language">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+    <span id="langLbl">English</span>
+   </button>
+  </div>
+ </div>
+ <nav class="steps" id="steps"></nav>
+</header>
+<main>
+
+<section class="screen" id="w1">
+ <div class="hero"><div class="ic2" id="w1Ic">ج</div><h1 id="w1Title">أهلا بيك في جيبك</h1><p id="w1Sub">فلوسك ليها خطة. جيبك يوريك الذهب والشهادات والبورصة والعقار جنب بعض، بالأرقام وبالعربي.</p></div>
+ <div class="feat">
+  <div><span class="ci"><svg viewBox="0 0 24 24"><path d="M4 19V5 M4 19h16 M8 15l3-4 3 2 5-6"/></svg></span><span id="w1F1">مقارنة بعائد حقيقي بعد التضخم، مش أرقام على الورق.</span></div>
+  <div><span class="ci"><svg viewBox="0 0 24 24"><path d="M12 3v9h9 M12 3a9 9 0 1 0 9 9"/></svg></span><span id="w1F2">٥ أسئلة بسيطة وتعرف شخصيتك الاستثمارية.</span></div>
+  <div><span class="ci"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7"/></svg></span><span id="w1F3">ترشيح مناسب ليك وكمان لو عايز متوافق مع الشريعة.</span></div>
+ </div>
+ <div class="nav"><span></span><button class="btn" id="w1Next" data-go="w2">التالي ←</button></div><div class="dots"><i class="on"></i><i></i></div>
+</section>
+
+<section class="screen" id="w2">
+ <div class="hero"><h1 id="w2Title">إزاي بنشتغل؟</h1><p id="w2Sub">٣ خطوات، ومفيش حاجة بتتباع ليك.</p></div>
+ <div class="feat">
+  <div><span class="ci"><svg viewBox="0 0 24 24"><path d="M12 3v18 M16 7.5c0-1.7-1.8-3-4-3s-4 1.1-4 2.8c0 4.2 8 2.2 8 6.4 0 1.7-1.8 2.8-4 2.8s-4-1.3-4-3"/></svg></span><span id="w2F1"><b>١. قولنا مبلغك وهدفك</b><br>وكام سنة هتستنى.</span></div>
+  <div><span class="ci"><svg viewBox="0 0 24 24"><path d="M4 17l3-8h10l3 8z M9 9l1-3h4l1 3"/></svg></span><span id="w2F2"><b>٢. قارن</b><br>شوف عوائد السنين اللي فاتت لكل اختيار بعد التضخم، ومصدر كل رقم قدامك.</span></div>
+  <div><span class="ci"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6"/></svg></span><span id="w2F3"><b>٣. خد ترشيحك</b><br>مع الثمن اللي هتدفعه والخطوة الجاية.</span></div>
+ </div>
+ <div class="nav"><button class="btn sec" id="w2Back" data-go="w1">→ رجوع</button><button class="btn" id="start">يلا نبدأ</button></div><div class="dots"><i></i><i class="on"></i></div>
+</section>
+
+<section class="screen about" id="about">
+ <h2 id="abTitle">عن جيبك</h2><p class="sub" id="abSub">أداة عربي بتساعد الفرد المصري يفهم اختيارات الادخار والاستثمار قبل ما يقرر.</p>
+ <div class="card" id="abBody"></div>
+ <div class="nav"><span></span><button class="btn" id="aboutback">رجوع</button></div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<section class="screen" id="s1">
+ <h1 id="s1Title">فلوسك شغالة ولا نايمة؟</h1>
+ <p class="sub" id="s1Sub">قولنا عندك كام وعايز توصل لإيه، وجيبك يوريك الذهب والشهادات والبورصة والعقار جنب بعض، بالأرقام الحقيقية.</p>
+ <div id="lastbox"></div>
+ <div class="card">
+  <div class="grid g3">
+   <div><label class="f" id="lblAmt">المبلغ اللي معاك</label><div class="inp"><input id="amount" inputmode="numeric" value="100000"><span id="cur1">جنيه</span></div>
+     <div class="chips" id="amtChips"></div></div>
+   <div><label class="f" id="lblYrs">لمدة كام سنة؟</label><div class="big" id="yrsOut">٤ سنين</div><input type="range" id="years" min="1" max="10" value="4"><div class="src" id="yrsRange">من سنة لـ ١٠ سنين</div></div>
+   <div><label class="f" id="lblGoal">عايز توصل لكام؟ (هدفك)</label><div class="inp"><input id="goal" inputmode="numeric" value="500000"><span id="cur2">جنيه</span></div>
+     <div class="chips" id="goalChips"></div></div>
+  </div>
+  <label class="tog"><input type="checkbox" id="sharia"><span id="lblSharia">عايز استثمار متوافق مع الشريعة؟</span></label>
+  <div class="goalbox" id="goalbox"></div>
+  <div class="nav"><span></span><button class="btn" id="go2">قارن بين الاختيارات ←</button></div>
+ </div>
+ <p class="foot" id="s1Foot">جيبك أداة تعليمية مش نصيحة استثمارية. الأداء السابق مش ضمان للمستقبل.</p>
+</section>
+
+<section class="screen" id="s2">
+ <h2 id="s2t"></h2>
+ <p class="sub" id="s2s"></p>
+ <div class="kpis" id="kpis"></div>
+ <div class="card">
+  <div class="legend" id="legend"></div>
+  <div id="chart"></div>
+  <div class="src" id="chartnote"></div>
+ </div>
+ <div class="card" style="margin-top:18px"><div class="tw"><table id="tbl"></table></div>
+  <div id="shbox" style="margin-top:14px"></div><details><summary id="methSum">إزاي حسبنا الأرقام دي؟ والمصادر</summary><div id="method"></div></details></div>
+ <div class="lesson" id="lesson2"></div>
+ <div class="nav"><button class="btn sec" id="s2Back" data-go="1">→ رجوع</button><button class="btn" id="s2Next" data-go="3">اعرف شخصيتك الاستثمارية ←</button></div>
+</section>
+
+<section class="screen" id="s3">
+ <h2 id="s3Title">٣ دقايق وهنعرف إنت مين</h2>
+ <p class="sub" id="s3Sub">٥ أسئلة بسيطة. مفيش إجابة صح وإجابة غلط.</p>
+ <div class="card quiz"><div class="prog"><div id="prog"></div></div><div id="quiz"></div>
+  <div class="nav"><button class="btn sec" id="s3Back" data-go="2">→ رجوع</button><button class="btn" id="go4">شوف الترشيح ←</button></div></div>
+</section>
+
+<section class="screen" id="s4">
+ <div class="profile" id="profile"></div>
+ <h2 id="s4Title">الاختيارات مرتبة على مقاسك</h2>
+ <p class="sub" id="s4s"></p>
+ <div class="rank" id="rank"></div>
+ <div class="pick" id="pick"></div>
+ <div class="nav"><button class="btn sec" id="s4Back" data-go="3">→ عدّل إجاباتك</button><button class="btn" id="s4Next" data-go="5">درس قصير عن اختيارك ←</button></div>
+</section>
+
+<section class="screen" id="s5">
+ <h2 id="s5Title">درس في دقيقة</h2>
+ <p class="sub" id="s5Sub">مربوط باللي شفته من شوية بالظبط.</p>
+ <div class="lesson" id="lesson5" style="margin-top:0"></div>
+ <div class="card" style="margin-top:18px" id="recap"></div>
+ <div class="nav"><button class="btn sec" id="s5Back" data-go="4">→ رجوع</button><button class="btn" id="restart">ابدأ من الأول</button></div>
+ <p class="foot" id="s5Foot">جيبك أداة تعليمية. مش نصيحة استثمارية ولا توصية بشراء منتج. الأرقام التاريخية مش ضمان لعوائد المستقبل.</p>
+</section>
+
+</main>
+<script>
+const DATA={"years": [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], "cpi": [0.10370490343517, 0.138136062148289, 0.29506608394003797, 0.144014657807421, 0.0915279959324803, 0.050449328897753797, 0.0521404940513042, 0.138956609775177, 0.33884776311554604, 0.282705899322082], "returns": {"gold": [-0.0195, 1.5154, 0.1143, -0.0156, 0.0286, 0.2675, -0.0371, 0.5722, 0.4179, 1.1125], "usd": [0.0948, 1.3192, -0.0191, 0.0059, -0.1028, -0.0198, -0.002, 0.5742, 0.2498, 0.6472], "equity": [-0.2063, 0.7892, 0.187, -0.0973, 0.1249, -0.2394, 0.1347, 0.2232, 0.7818, 0.1808], "cert": [0.0691, 0.0786, 0.1209, 0.1232, 0.1095, 0.0778, 0.074, 0.0843, 0.1265, 0.1916], "tbill": [0.0791, 0.0886, 0.1309, 0.1332, 0.1195, 0.0878, 0.084, 0.0943, 0.1365, 0.2016], "fund": [-0.0961, 0.505, 0.1605, -0.0091, 0.1187, -0.1125, 0.1104, 0.1676, 0.5197, 0.1851], "re": [0.1337, 0.1681, 0.3251, 0.174, 0.1215, 0.0804, 0.0821, 0.169, 0.3688, 0.3127]}, "latest": {"goldUsd": 3783.3, "usdEgp": 53.88, "asof": "2026-12-04"}};
+
+const CH_BASE={
+ gold:{sh:'yes',c:'#d9a521',real:true,risk:3,liq:4,minH:3,cx:1},
+ cert:{sh:'no',c:'#1f77b4',real:true,risk:1,liq:3,minH:1,cx:1},
+ tbill:{sh:'no',c:'#17becf',real:false,risk:1,liq:3,minH:1,cx:2},
+ equity:{sh:'yes',c:'#d6455d',real:true,risk:5,liq:4,minH:5,cx:3},
+ fund:{sh:'dep',c:'#9467bd',real:false,risk:3,liq:4,minH:2,cx:2},
+ usd:{sh:'dep',c:'#2ca02c',real:true,risk:3,liq:5,minH:1,cx:1},
+ re:{sh:'yes',c:'#7f7f7f',real:false,risk:2,liq:1,minH:7,cx:2}
+};
+
+const CH_I18N={
+ ar:{
+  gold:{n:'الذهب',shn:'الذهب الفعلي متوافق بشرط التقابل في التسليم والدفع. تحقق من الشراء.',ticket:'من سبيكة صغيرة أو جنيه ذهب',
+   src:'ياهو فاينانس: العقود الآجلة للذهب GC=F بالدولار للأوقية × سعر الدولار EGP=X، نهاية كل سنة. آخر سعر 4 ديسمبر 2026',
+   why:'بيحميك من هبوط الجنيه لأن سعره بالدولار.',tr:'سعره بيتذبذب وممكن يفضل ثابت سنين، ومبيدّيش دخل دوري.'},
+  cert:{n:'شهادات البنك',shn:'الشهادة التقليدية فايدتها ربا. فيه شهادات إسلامية في بعض البنوك، بس مش هي اللي في الأرقام.',ticket:'من ١٠٠٠ جنيه',
+   src:'البنك الدولي WDI FR.INR.DPST: متوسط سعر الفايدة على الودائع في مصر، سنوي. آخر سنة متاحة 2024',
+   why:'عائد معروف من أول يوم ومفيش تذبذب في الأرباح.',tr:'لو التضخم أعلى من الفايدة فقوتك الشرائية بتقل، وكسر الشهادة بيكلفك.'},
+  tbill:{n:'أذون الخزانة',shn:'الأذون دين بفايدة، فمش متوافقة.',ticket:'من ٢٥,٠٠٠ جنيه تقريبا',
+   src:'تقدير: افترضنا متوسط الفايدة على الودائع + ١٪. مش بيانات أذون فعلية',
+   why:'مدعومة من الدولة وعائدها بيتحدد من أول يوم.',tr:'محتاجة حساب أو شركة وساطة وأقل مبلغ أكبر، والعائد بيتخصم منه ضريبة.'},
+  equity:{n:'البورصة (مؤشر S&P مصر)',shn:'متوافق لو اخترت أسهم مفلترة شرعيا. المؤشر اللي في الأرقام كله مش مفلتر.',ticket:'من سعر سهم واحد أو وثيقة صندوق مؤشر',
+   src:'البنك الدولي WDI CM.MKT.INDX.ZG: مؤشر S&P لأسهم مصر، التغير السنوي بالدولار، حوّلناه للجنيه بسعر الدولار (ياهو EGP=X). آخر سنة 2024',
+   why:'أعلى عائد محتمل على المدى الطويل لأنك بتبقى شريك في شركات.',tr:'ممكن تنزل ٢٠٪ أو أكتر في سنة، ومحتاج صبر ٥ سنين أو أكتر.'},
+  fund:{n:'صناديق الاستثمار',shn:'بيعتمد على الصندوق: فيه صناديق إسلامية وفيه تقليدية. اسأل عن الهيئة الشرعية.',ticket:'من ٥٠ جنيه في بعض الصناديق',
+   src:'تقدير: صندوق مختلط افتراضي ٦٠٪ أسهم و٤٠٪ ودائع من نفس السلاسل. مش صندوق فعلي',
+   why:'مدير محترف بيوزع فلوسك على أكتر من مكان.',tr:'فيه أتعاب إدارة، وأداء الصناديق بيختلف جدا من صندوق للتاني.'},
+  usd:{n:'دولار (ادخار)',shn:'بيعتمد على البنك: الدولار نفسه مباح، بس لو الحساب بفايدة فلأ.',ticket:'أي مبلغ',
+   src:'ياهو فاينانس: سعر الدولار EGP=X، نهاية كل سنة. آخر سعر 4 ديسمبر 2026',
+   why:'سائل وبيحميك لو الجنيه ضعف.',tr:'مبيدّيش عائد، وبيخسر قدام الجنيه لو الجنيه اتحسن.'},
+  re:{n:'العقار',shn:'العقار للسكن أو الإيجار متوافق عموما.',ticket:'مبالغ كبيرة جدا',
+   src:'تقدير: افترضنا التضخم + ٣٪ سنويا. مفيش مؤشر عقاري عام مفتوح للمصريين. العقار الحقيقي بيختلف بالمنطقة',
+   why:'أصل ملموس وبيجيب إيجار.',tr:'بيتباع ببطء، محتاج مبلغ كبير، ومصاريف صيانة وسمسرة.'}
+ },
+ en:{
+  gold:{n:'Gold',shn:'Physical gold is compliant when hand-to-hand delivery and payment take place at purchase. Verify purchase terms.',ticket:'From a small gold bar or gold coin',
+   src:'Yahoo Finance: Gold futures (GC=F) in USD/oz × USD/EGP rate (EGP=X), year-end values. Latest price Dec 4, 2026',
+   why:'Protects your savings when the EGP weakens because gold is priced globally in USD.',tr:'Price fluctuates, can stay flat for years, and pays no periodic income.'},
+  cert:{n:'Bank Certificates',shn:'Conventional fixed-interest certificates are non-compliant. Islamic certificates exist at some banks, though not reflected in this rate series.',ticket:'From 1,000 EGP',
+   src:'World Bank WDI (FR.INR.DPST): Egypt average annual deposit interest rate. Latest available year 2024',
+   why:'Predictable return known from day one with zero price volatility.',tr:'Purchasing power shrinks whenever inflation exceeds the interest rate, and early redemption incurs penalties.'},
+  tbill:{n:'Treasury Bills',shn:'Interest-bearing government debt instruments, so non-compliant.',ticket:'Around 25,000 EGP minimum',
+   src:'Estimate: modeled as average deposit interest rate + 1%. Not an actual T-bill auction series',
+   why:'Government-backed short-term instrument with return set upfront.',tr:'Requires a bank or brokerage custody account, higher minimum amount, and withholding tax on gains.'},
+  equity:{n:'Stocks (S&P Egypt)',shn:'Compliant if you select Sharia-screened stocks. The broad index shown here is unscreened.',ticket:'From a single share or index fund unit',
+   src:'World Bank WDI (CM.MKT.INDX.ZG): S&P Egypt Equity Index annual USD change converted to EGP via Yahoo Finance (EGP=X). Latest year 2024',
+   why:'Highest long-term growth potential because you own stakes in real operating companies.',tr:'Can drop 20% or more in a single year and requires patience of 5+ years.'},
+  fund:{n:'Mutual Funds',shn:'Depends on the fund: Islamic and conventional funds both exist. Check for a Sharia supervisory board.',ticket:'From 50 EGP in some funds',
+   src:'Estimate: hypothetical 60% equities / 40% deposits balanced fund built from the same historical series. Not a live fund',
+   why:'A professional fund manager diversifies your money across multiple assets.',tr:'Charges management fees, and performance varies widely across funds.'},
+  usd:{n:'US Dollar (Savings)',shn:'Depends on the account: holding currency itself is permissible, provided the account earns no conventional interest.',ticket:'Any amount',
+   src:'Yahoo Finance: USD/EGP exchange rate (EGP=X), year-end values. Latest rate Dec 4, 2026',
+   why:'Highly liquid and protects buying power when the EGP depreciates.',tr:'Generates zero yield on its own and loses EGP value if the pound strengthens.'},
+  re:{n:'Real Estate',shn:'Property owned for housing or rental income is generally Sharia-compliant.',ticket:'Very large capital required',
+   src:'Estimate: modeled as annual CPI inflation + 3%. No open public residential index exists in Egypt; actual results vary by district',
+   why:'Tangible physical asset that can generate rental income.',tr:'Slow to sell (low liquidity), requires large upfront capital, plus maintenance and brokerage costs.'}
+ }
+};
+
+const LESSON_I18N={
+ ar:{
+  gold:['الذهب مش استثمار بيدّي دخل','الذهب بيحميك لما الجنيه يضعف لأن سعره بالدولار، بس هو نفسه مبيدّيش فايدة ولا إيجار. قيمته بتيجي بس من إن سعره يعلى، وده ممكن ياخد سنين. ومن غير تذبذب في الدولار، العائد الحقيقي ممكن يقل.','سؤال لنفسك: هل هعدي مدة طويلة من غير ما أحتاج أبيعه؟'],
+  cert:['الفايدة الثابتة وفخ التضخم','الشهادة بتدّيك عائد معروف ومفيش مفاجآت. بس لو التضخم أعلى من الفايدة، فمبلغك بيكبر على الورق وبيصغر في القدرة على الشراء. الفرق ده اسمه العائد الحقيقي.','سؤال لنفسك: الفايدة أعلى من التضخم ولا لأ؟'],
+  tbill:['أذون الخزانة: دين قصير الأجل','أذون الخزانة معناها إنك بتسلف الحكومة لمدة قصيرة وبتاخد عائد معروف. أقل مخاطرة من أغلب الاختيارات، بس العائد بيتخصم منه ضريبة وممكن يكون أقل من التضخم.','سؤال لنفسك: هل محتاج الفلوس قبل ما الإذن يخلص؟'],
+  equity:['البورصة: التذبذب هو تمن العائد','الأسهم ممكن تنزل ٢٠٪ أو أكتر في سنة وترجع تطلع بعدها، زي ما شفت في أرقام ١٠ سنين. اللي بيكسب هو اللي مش بيبيع في الهبوط. عشان كده البورصة بتتحط فيها فلوس مش هتحتاجها قبل ٥ سنين.','سؤال لنفسك: لو نزلت ٢٠٪، هثبت ولا هبيع؟'],
+  fund:['صناديق الاستثمار: مدير بدالك','الصندوق بيجمع فلوس ناس كتير وبيوزعها على أسهم وأدوات دين. بتبدأ بمبلغ صغير ومش لازم تفهم كل سهم، بس بتدفع أتعاب، ولازم تقارن أداء الصندوق بالمؤشر مش بالإعلان.','سؤال لنفسك: الصندوق ده أدى إيه في ٣ و٥ سنين مقارنة بالمؤشر؟'],
+  usd:['الدولار حماية مش استثمار','الدولار بيحميك لما الجنيه يضعف، لكنه مبيدّيش عائد. لو الجنيه استقر أو قوي فهتخسر قدامه. هو أداة تنويع مش أداة نمو.','سؤال لنفسك: ليه شايل دولار، عشان أحمي ولا عشان أكسب؟'],
+  re:['العقار: أصل كبير وبطيء','العقار بيجيب إيجار وبيحمي من التضخم على المدى الطويل، بس بيتباع ببطء ومحتاج مبلغ كبير وصيانة. ممكن يبقى جزء من خطتك، مش كل فلوسك.','سؤال لنفسك: هل ممكن أحتاج الفلوس دي قبل ما أعرف أبيعه؟']
+ },
+ en:{
+  gold:['Gold Does Not Pay Periodic Income','Gold protects purchasing power when the EGP weakens because it is priced in USD — yet it pays no interest, dividends, or rent. Gains come purely from price appreciation, which can stay flat for years when currency rates stabilize.','Ask yourself: Can I hold this for years without being forced to sell early?'],
+  cert:['Fixed Interest & the Inflation Trap','Bank certificates deliver predictable payouts with zero price surprises. However, whenever inflation exceeds the certificate rate, your balance grows on paper while shrinking in real buying power. That gap is your real return.','Ask yourself: Does the interest rate beat inflation — or lag behind it?'],
+  tbill:['Treasury Bills: Short-Term Government Debt','T-bills let you lend to the government over short maturities (3 to 12 months) for an upfront yield. Risk is low, but returns are subject to withholding tax and can still trail high inflation.','Ask yourself: Will I need this cash before the bill matures?'],
+  equity:['Stocks: Volatility Is the Cost of Higher Growth','Equities can drop 20% or more in a single year before rebounding — just as the 10-year data showed. Long-term gains go to patient investors who do not panic-sell during downturns, making stocks suitable for 5+ year money.','Ask yourself: If my portfolio drops 20%, will I stay patient or sell in fear?'],
+  fund:['Mutual Funds: Professional Diversification','A mutual fund pools money from many savers across stocks and debt instruments. You can start with a small amount without picking individual shares, but you pay management fees — so always compare 3- and 5-year net performance against a benchmark index.','Ask yourself: How did this fund perform over 3 and 5 years after fees?'],
+  usd:['Dollars Are Currency Protection, Not Growth','Holding USD shields you when the local currency weakens, but cash dollars generate zero yield. If the EGP stabilizes or strengthens, holding idle foreign cash loses ground to inflation. Treat it as diversification, not a growth engine.','Ask yourself: Am I holding USD to hedge currency risk or expecting it to grow wealth?'],
+  re:['Real Estate: Tangible, Large, and Illiquid','Property can generate rent and hedge inflation over long periods, yet it requires substantial capital, ongoing maintenance, and months to sell fairly. It works best as one piece of wealth — not money you might need quickly.','Ask yourself: Could an emergency force me to sell before finding the right buyer?']
+ }
+};
+
+const ACT_I18N={
+ ar:{
+  gold:['قارن سعر الجرام عند أكتر من تاجر قبل الشراء.','اشتري من تاجر موثوق وخد فاتورة فيها العيار والوزن.','اسأل عن المصنعية، لأنها بتتخصم لما تبيع.'],
+  cert:['قارن الفايدة بين أكتر من بنك.','اعرف غرامة الكسر قبل ما تشتري.','لو عايز متوافق مع الشريعة، اسأل البنك عن الشهادات الإسلامية.'],
+  tbill:['اسأل بنكك أو شركة وساطة عن الأذون المتاحة.','اعرف أقل مبلغ والضريبة اللي بتتخصم.','اختار مدة الإذن على قد ما هتحتاج الفلوس.'],
+  equity:['ابدأ بمبلغ صغير ووزّعه على فترات.','قارن بين شركات الوساطة في العمولات.','لو عايز متوافق مع الشريعة، اختار أسهم مفلترة شرعيا.'],
+  fund:['اقرا نشرة الصندوق واعرف الأتعاب.','قارن أداءه في ٣ و٥ سنين بالمؤشر.','لو عايز متوافق مع الشريعة، اسأل عن الهيئة الشرعية للصندوق.'],
+  usd:['اتأكد إن الحساب من غير فايدة لو الشريعة تهمك.','حط جزء من فلوسك بس، مش كلها.','افتكر إن الدولار حماية مش نمو.'],
+  re:['حدد ميزانيتك بالمصاريف والصيانة والسمسرة.','قارن الأسعار في أكتر من منطقة.','اتأكد من التسجيل والعقد قبل الدفع.']
+ },
+ en:{
+  gold:['Compare per-gram buy/sell spreads across multiple reputable dealers.','Buy sealed bars or coins with an official invoice stating karat and weight.','Ask about workmanship fees upfront, since they are deducted on resale.'],
+  cert:['Compare annual yield and payout frequency across multiple banks.','Check early-redemption rules and penalties before locking in funds.','If Sharia compliance matters to you, ask specifically about Mudaraba/Islamic certificates.'],
+  tbill:['Ask your bank or licensed brokerage about upcoming primary T-bill auctions.','Confirm the minimum ticket size, custody fees, and tax withholding rate.','Match the bill maturity (91, 182, 273, or 364 days) to when you need cash.'],
+  equity:['Start with a modest amount and invest gradually over intervals.','Compare licensed EGX brokerages on commissions, custody fees, and app reliability.','If Sharia compliance matters, stick to Sharia-screened stocks or index funds.'],
+  fund:['Read the fund prospectus carefully and check annual management & subscription fees.','Compare 3-year and 5-year historical performance against its benchmark index.','If Sharia compliance matters, verify the fund has an independent Sharia board.'],
+  usd:['Use a non-interest account if Sharia compliance is important to you.','Keep only a portion of savings in foreign cash rather than your entire balance.','Remember cash currency hedges exchange rates but earns zero compounding return.'],
+  re:['Budget for registration, brokerage, finishing, and ongoing maintenance costs.','Compare resale liquidity and rental yield across multiple neighborhoods.','Verify legal title, developer track record, and contract terms before paying.']
+ }
+};
+
+const QS_I18N={
+ ar:[
+  {t:'إيه هدفك من الفلوس دي؟',o:['أحافظ عليها من التضخم','أكبّرها قد ما أقدر','أجمع لحاجة محددة (شقة، جواز، عربية)']},
+  {t:'هتحتاج الفلوس إمتى؟',o:['خلال أقل من ٢ سنة','بعد ٢ لـ ٥ سنين','بعد أكتر من ٥ سنين']},
+  {t:'لو فلوسك نزلت ٢٠٪ في سنة، هتعمل إيه؟',o:['أبيع وأطلع بسرعة','أستنى لحد ما ترجع','أشتري أكتر، دي فرصة']},
+  {t:'ممكن تحتاج الفلوس فجأة؟',o:['أيوه، في أي وقت','يمكن بعد فترة','لأ، مش هلمسها']},
+  {t:'خبرتك في الاستثمار؟',o:['مبتدئ','عندي فكرة بسيطة','عارف وبتابع']}
+ ],
+ en:[
+  {t:'What is your primary goal for this money?',o:['Protect it from inflation','Grow it as much as possible','Save for a specific milestone (home, marriage, car)']},
+  {t:'When will you need to use this money?',o:['In less than 2 years','In 2 to 5 years','After more than 5 years']},
+  {t:'If your investment dropped 20% in one year, what would you do?',o:['Sell and exit immediately','Hold and wait for it to recover','Buy more — treat it as an opportunity']},
+  {t:'Could you need this cash unexpectedly?',o:['Yes, at any time','Maybe after some time','No, I will not touch it']},
+  {t:'What is your experience with investing?',o:['Beginner','I know the basics','Experienced & follow markets']}
+ ]
+};
+
+const UI={
+ ar:{
+  title:'جيبك | Geebak',
+  aboutBtn:'عن جيبك',
+  langLbl:'English',
+  names:['حدد هدفك','قارن','شخصيتك','الترشيح','الدرس'],
+  w1Ic:'ج',
+  w1Title:'أهلا بيك في جيبك',
+  w1Sub:'فلوسك ليها خطة. جيبك يوريك الذهب والشهادات والبورصة والعقار جنب بعض، بالأرقام وبالعربي.',
+  w1F1:'مقارنة بعائد حقيقي بعد التضخم، مش أرقام على الورق.',
+  w1F2:'٥ أسئلة بسيطة وتعرف شخصيتك الاستثمارية.',
+  w1F3:'ترشيح مناسب ليك وكمان لو عايز متوافق مع الشريعة.',
+  w1Next:'التالي ←',
+  w2Title:'إزاي بنشتغل؟',
+  w2Sub:'٣ خطوات، ومفيش حاجة بتتباع ليك.',
+  w2F1:'<b>١. قولنا مبلغك وهدفك</b><br>وكام سنة هتستنى.',
+  w2F2:'<b>٢. قارن</b><br>شوف عوائد السنين اللي فاتت لكل اختيار بعد التضخم، ومصدر كل رقم قدامك.',
+  w2F3:'<b>٣. خد ترشيحك</b><br>مع الثمن اللي هتدفعه والخطوة الجاية.',
+  w2Back:'→ رجوع',
+  start:'يلا نبدأ',
+  abTitle:'عن جيبك',
+  abSub:'أداة عربي بتساعد الفرد المصري يفهم اختيارات الادخار والاستثمار قبل ما يقرر.',
+  abBody:`<h3>إيه اللي بنعمله؟</h3><p>بنقارن الذهب وشهادات البنك وأذون الخزانة والبورصة وصناديق الاستثمار والدولار والعقار على نفس المبلغ ونفس المدة، بعائد سنوي مركب وعائد حقيقي بعد التضخم وتذبذب وأقصى هبوط.</p>
+  <h3>إزاي بنحسب؟</h3><p>العائد السنوي = CAGR. العائد الحقيقي = (١+العائد)÷(١+التضخم)−١. التذبذب = الانحراف المعياري للعوائد السنوية. أقصى هبوط = أكبر نزول من قمة لقاع. الفترة: ٢٠١٥ لـ ٢٠٢٤.</p>
+  <h3>المصادر</h3><ul><li>التضخم: البنك الدولي (WDI)، أسعار المستهلك في مصر.</li><li>الذهب والدولار: ياهو فاينانس (GC=F وEGP=X)، آخر تحديث ٤ ديسمبر ٢٠٢٦.</li><li>الفايدة: البنك الدولي، متوسط فايدة الودائع (بديل لسعر الشهادة).</li><li>البورصة: البنك الدولي، مؤشر S&amp;P لأسهم مصر بالدولار محوّل للجنيه.</li><li>أذون الخزانة والصناديق والعقار: تقديرات مبنية على افتراضات معلنة جنب كل رقم، مش سلاسل أسعار فعلية.</li></ul>
+  <h3>الشريعة</h3><p>تصنيف الشريعة تعليمي من الفريق ومش فتوى. اسأل جهة شرعية قبل ما تقرر.</p>
+  <h3>خصوصيتك</h3><p>كل حاجة بتتحفظ على جهازك بس. جيبك مبيبعتش بياناتك لأي مكان.</p>
+  <h3>تنبيه</h3><p>جيبك أداة تعليمية مش نصيحة استثمارية ولا توصية بشراء منتج. الأداء السابق مش ضمان للمستقبل.</p>`,
+  aboutback:'رجوع',
+  s1Title:'فلوسك شغالة ولا نايمة؟',
+  s1Sub:'قولنا عندك كام وعايز توصل لإيه، وجيبك يوريك الذهب والشهادات والبورصة والعقار جنب بعض، بالأرقام الحقيقية.',
+  lblAmt:'المبلغ اللي معاك',
+  cur:'جنيه',
+  lblYrs:'لمدة كام سنة؟',
+  yrsRange:'من سنة لـ ١٠ سنين',
+  lblGoal:'عايز توصل لكام؟ (هدفك)',
+  lblSharia:'عايز استثمار متوافق مع الشريعة؟',
+  go2:'قارن بين الاختيارات ←',
+  s1Foot:'جيبك أداة تعليمية مش نصيحة استثمارية. الأداء السابق مش ضمان للمستقبل.',
+  methSum:'إزاي حسبنا الأرقام دي؟ والمصادر',
+  s2Back:'→ رجوع',
+  s2Next:'اعرف شخصيتك الاستثمارية ←',
+  s3Title:'٣ دقايق وهنعرف إنت مين',
+  s3Sub:'٥ أسئلة بسيطة. مفيش إجابة صح وإجابة غلط.',
+  s3Back:'→ رجوع',
+  go4:'شوف الترشيح ←',
+  s4Title:'الاختيارات مرتبة على مقاسك',
+  s4Back:'→ عدّل إجاباتك',
+  s4Next:'درس قصير عن اختيارك ←',
+  s5Title:'درس في دقيقة',
+  s5Sub:'مربوط باللي شفته من شوية بالظبط.',
+  s5Back:'→ رجوع',
+  restart:'ابدأ من الأول',
+  s5Foot:'جيبك أداة تعليمية. مش نصيحة استثمارية ولا توصية بشراء منتج. الأرقام التاريخية مش ضمان لعوائد المستقبل.',
+  shYes:'متوافق',shNo:'مش متوافق',shDep:'بيعتمد على المنتج',
+  bReal:'بيانات فعلية',bEst:'تقدير',estParen:' (تقدير)',
+  unmeasured:'غير مقاس',
+  infLegend:'التضخم (قوة الشراء)',
+  toastCopy:'اتنسخ الملخص',
+  toastGoal:'الهدف لازم يبقى أكبر من المبلغ',
+  toastQuiz:'جاوب على الأسئلة كلها الأول',
+  toastClear:'اتمسح اللي اتحفظ',
+  personas:{
+   cons:{name:'متحفظ',desc:'الأمان وسهولة الوصول للفلوس أهم عندك من العائد الكبير.'},
+   bal:{name:'متوازن',desc:'مستعد تستحمل تذبذب معقول مقابل عائد أحسن من التضخم.'},
+   agg:{name:'جريء',desc:'مستعد تستحمل نزول مؤقت وتصبر عشان عائد أكبر.'}
+  }
+ },
+ en:{
+  title:'Geebak | جيبك',
+  aboutBtn:'About Geebak',
+  langLbl:'العربية',
+  names:['Set Goal','Compare','Your Profile','Top Match','Lesson'],
+  w1Ic:'G',
+  w1Title:'Welcome to Geebak',
+  w1Sub:'Your savings deserve a clear plan. Geebak compares gold, bank certificates, stocks, and real estate side by side — with real numbers in plain language.',
+  w1F1:'Compare real returns after inflation — not misleading paper gains.',
+  w1F2:'Answer 5 quick questions to discover your investor profile.',
+  w1F3:'Get a personalized match — with an optional Sharia-compliant filter.',
+  w1Next:'Next →',
+  w2Title:'How It Works',
+  w2Sub:'3 simple steps — and nothing is being sold to you.',
+  w2F1:'<b>1. Set your amount & goal</b><br>Plus how many years you plan to invest.',
+  w2F2:'<b>2. Compare side by side</b><br>See historical returns after inflation for every channel, with every data source cited.',
+  w2F3:'<b>3. Get your recommendation</b><br>With honest trade-offs and practical next steps.',
+  w2Back:'← Back',
+  start:"Let's Start",
+  abTitle:'About Geebak',
+  abSub:'A bilingual financial literacy tool helping Egyptians understand saving and investment channels before deciding.',
+  abBody:`<h3>What We Do</h3><p>We compare gold, bank certificates, Treasury bills, stocks, mutual funds, US dollars, and real estate on the same starting amount and timeline — showing compound annual growth, real return after inflation, volatility, and maximum drawdown.</p>
+  <h3>How We Calculate</h3><p>Annual Return = CAGR. Real Return = (1 + Return) ÷ (1 + Inflation) − 1. Volatility = standard deviation of annual returns. Max Drawdown = worst peak-to-trough drop. Historical window: 2015 to 2024.</p>
+  <h3>Data Sources</h3><ul><li>Inflation: World Bank (WDI), Egypt consumer price inflation (CPI).</li><li>Gold &amp; USD: Yahoo Finance (GC=F and EGP=X), latest update Dec 4, 2026.</li><li>Interest Rates: World Bank average Egypt deposit rate (proxy for bank certificates).</li><li>Stocks: World Bank S&amp;P Egypt Equity Index (USD returns converted to EGP).</li><li>T-Bills, Mutual Funds &amp; Real Estate: Assumption-based benchmarks clearly badged next to each figure rather than live price series.</li></ul>
+  <h3>Sharia Classification</h3><p>Sharia tags are an educational classification by our team, not a religious fatwa. Consult a qualified Sharia scholar before making decisions.</p>
+  <h3>Your Privacy</h3><p>Everything stays saved locally on your own device. Geebak never transmits personal data anywhere.</p>
+  <h3>Disclaimer</h3><p>Geebak is an educational tool, not financial advice or an offer to buy any product. Past performance does not guarantee future results.</p>`,
+  aboutback:'Back',
+  s1Title:'Is Your Money Working — or Sleeping?',
+  s1Sub:'Enter what you have today and your target — Geebak compares gold, certificates, stocks, and real estate side by side in real numbers.',
+  lblAmt:'Current Savings Amount',
+  cur:'EGP',
+  lblYrs:'For How Many Years?',
+  yrsRange:'From 1 to 10 years',
+  lblGoal:'Target Amount (Your Goal)',
+  lblSharia:'Show Sharia-compliant options only?',
+  go2:'Compare Options →',
+  s1Foot:'Geebak is an educational tool, not investment advice. Past performance does not guarantee future results.',
+  methSum:'How did we calculate these numbers? Methodology & Sources',
+  s2Back:'← Back',
+  s2Next:'Discover Your Investor Profile →',
+  s3Title:'3 Minutes to Know Your Profile',
+  s3Sub:'5 simple questions. There are no right or wrong answers.',
+  s3Back:'← Back',
+  go4:'See Recommendation →',
+  s4Title:'Options Ranked for Your Profile',
+  s4Back:'← Edit Answers',
+  s4Next:'Short Lesson on Your Pick →',
+  s5Title:'1-Minute Lesson',
+  s5Sub:'Directly connected to what you just explored.',
+  s5Back:'← Back',
+  restart:'Start Over',
+  s5Foot:'Geebak is an educational tool — not investment advice or a product recommendation. Historical figures do not guarantee future returns.',
+  shYes:'Compliant',shNo:'Non-Compliant',shDep:'Product-Dependent',
+  bReal:'Actual Data',bEst:'Estimate',estParen:' (Estimate)',
+  unmeasured:'Not measured',
+  infLegend:'Inflation (Buying Power)',
+  toastCopy:'Summary copied to clipboard',
+  toastGoal:'Target must be greater than your starting amount',
+  toastQuiz:'Please answer all 5 questions first',
+  toastClear:'Saved progress cleared',
+  personas:{
+   cons:{name:'Conservative',desc:'Safety and easy access to your cash matter more to you than chasing higher returns.'},
+   bal:{name:'Balanced',desc:'You accept moderate ups and downs in exchange for beating inflation over time.'},
+   agg:{name:'Growth',desc:'You are willing to ride out temporary drops and stay patient for higher long-term growth.'}
+  }
+ }
+};
+
+const ICONS={gold:'M4 17l3-8h10l3 8z M9 9l1-3h4l1 3',cert:'M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7',tbill:'M3 10l9-6 9 6 M5 10v8 M10 10v8 M14 10v8 M19 10v8 M3 20h18',equity:'M4 19V5 M4 19h16 M8 15l3-4 3 2 5-6',fund:'M12 3v9h9 M12 3a9 9 0 1 0 9 9',usd:'M12 3v18 M16 7.5c0-1.7-1.8-3-4-3s-4 1.1-4 2.8c0 4.2 8 2.2 8 6.4 0 1.7-1.8 2.8-4 2.8s-4-1.3-4-3',re:'M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6'};
+const svg=k=>`<svg viewBox="0 0 24 24"><path d="${ICONS[k]}"/></svg>`;
+const S={lang:'ar',sharia:false,amount:100000,years:4,goal:500000,q:[null,null,null,null,null],step:1,screen:'w1'};
+const isEn=()=>S.lang==='en';
+const T=()=>UI[S.lang];
+const ch=k=>({...CH_BASE[k],...CH_I18N[S.lang][k]});
+const ic=k=>`<span class="ci" style="background:${CH_BASE[k].c}22;color:${CH_BASE[k].c}">${svg(k)}</span>`;
+const ALL=['gold','cert','tbill','equity','fund','usd','re'];let ORDER=ALL.slice();
+function applyFilter(){ORDER=S.sharia?ALL.filter(k=>CH_BASE[k].sh==='yes'):ALL.slice()}
+function shMeta(sh){const t=T();return sh==='yes'?[t.shYes,'b-real']:sh==='no'?[t.shNo,'b-no']:[t.shDep,'b-ill']}
+const shb=k=>{const m=shMeta(CH_BASE[k].sh);return `<span class="badge ${m[1]}">${m[0]}</span>`};
+const $=id=>document.getElementById(id);
+
+const nf=(v,d=0)=>isEn()
+ ?new Intl.NumberFormat('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}).format(v)
+ :new Intl.NumberFormat('ar-EG',{maximumFractionDigits:d,minimumFractionDigits:d}).formatToParts(v).map(p=>p.type==='decimal'?'.':p.value).join('');
+const pct=(v,d=1)=>nf(v*100,d)+(isEn()?'%':'٪');
+const egp=v=>nf(Math.round(v))+(isEn()?' EGP':' جنيه');
+function short(v){
+ if(isEn()){
+  if(v>=1e6)return nf(v/1e6,v%1e6===0?0:1)+'M';
+  if(v>=1e3)return nf(v/1e3,0)+'K';
+  return nf(v);
+ }
+ if(v>=1e6)return nf(v/1e6,v%1e6===0?0:1)+' مليون';
+ if(v>=1e3)return nf(v/1e3,0)+' ألف';
+ return nf(v);
+}
+function fmtYears(n){
+ if(isEn())return n===1?'1 Year':nf(n)+' Years';
+ return n===1?'سنة':n===2?'سنتين':nf(n)+(n>2&&n<11?' سنين':' سنة');
+}
+function fmtYearsInline(n){
+ if(isEn())return n===1?'1 year':nf(n)+' years';
+ return n===1?'سنة واحدة':n===2?'سنتين':nf(n)+(n>2&&n<11?' سنين':' سنة');
+}
+function personaKey(p){
+ if(p==='cons'||p==='متحفظ'||p==='Conservative')return 'cons';
+ if(p==='agg'||p==='جريء'||p==='Growth')return 'agg';
+ return 'bal';
+}
+
+function stats(k){
+ const N=S.years,r=DATA.returns[k],all=r,cut=r.slice(10-N),cp=DATA.cpi.slice(10-N);
+ let v=S.amount,path=[v];cut.forEach(x=>{v*=1+x;path.push(v)});
+ const nom=Math.pow(v/S.amount,1/N)-1;
+ const infl=Math.pow(cp.reduce((a,x)=>a*(1+x),1),1/N)-1;
+ const real=(1+nom)/(1+infl)-1;
+ const m=all.reduce((a,x)=>a+x,0)/all.length,vol=Math.sqrt(all.reduce((a,x)=>a+(x-m)**2,0)/(all.length-1));
+ let p=1,pk=1,dd=0;all.forEach(x=>{p*=1+x;pk=Math.max(pk,p);dd=Math.min(dd,p/pk-1)});
+ const power=v/cp.reduce((a,x)=>a*(1+x),1);
+ return {path,final:v,nom,real,vol,dd,infl,power};
+}
+function inflPath(){let v=S.amount,p=[v];DATA.cpi.slice(10-S.years).forEach(x=>{v*=1+x;p.push(v)});return p}
+function reqCagr(){return Math.pow(S.goal/S.amount,1/S.years)-1}
+
+function readInputs(){
+ S.amount=Math.max(1000,parseInt(($('amount').value||'').replace(/[^0-9]/g,''))||1000);
+ S.goal=Math.max(1000,parseInt(($('goal').value||'').replace(/[^0-9]/g,''))||1000);
+ S.years=+$('years').value;
+ $('yrsOut').textContent=fmtYears(S.years);
+ const rq=reqCagr(),ig=Math.pow(DATA.cpi.slice(10-S.years).reduce((a,x)=>a*(1+x),1),1/S.years)-1;
+ if(S.goal<=S.amount){
+  $('goalbox').innerHTML=isEn()
+   ?'Your target is lower than or equal to your starting amount. Increase your target to see the comparison.'
+   :'هدفك أقل من مبلغك. زوّد الهدف عشان نشوف المقارنة.';
+ }else{
+  $('goalbox').innerHTML=isEn()
+   ?`To grow your money to <b>${egp(S.goal)}</b> in <b>${fmtYearsInline(S.years)}</b>, it needs to compound at <b>${pct(rq)}</b> per year. Inflation over the same historical window averaged <b>${pct(ig)}</b> per year — so you must earn above that to gain real buying power.`
+   :'عشان فلوسك تبقى <b>'+egp(S.goal)+'</b> بعد <b>'+fmtYearsInline(S.years)+'</b>، محتاجة تكبر <b>'+pct(rq)+'</b> في السنة. التضخم في نفس الفترة كان حوالي <b>'+pct(ig)+'</b> في السنة، يعني لازم تكسب أكتر منه عشان تحس بفرق.';
+ }
+}
+
+function chips(){
+ $('amtChips').innerHTML=[50000,100000,250000,1000000].map(v=>`<button class="chip" data-a="${v}">${short(v)}</button>`).join('');
+ $('goalChips').innerHTML=[200000,500000,1000000,3000000].map(v=>`<button class="chip" data-g="${v}">${short(v)}</button>`).join('');
+ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{$('amount').value=b.dataset.a;readInputs();save()});
+ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{$('goal').value=b.dataset.g;readInputs();save()});
+}
+
+const hidden=new Set();
+function renderCompare(){
+ const t=T(),st={};ORDER.forEach(k=>st[k]=stats(k));S.st=st;
+ const ip=inflPath(),infFinal=ip[ip.length-1];
+ const years=S.years,startYr=2025-years;
+ if(isEn()){
+  $('s2t').textContent=`${egp(S.amount)} After ${fmtYears(years)}`;
+  $('s2s').textContent=`If you had placed this amount ${fmtYearsInline(years)} ago (start of ${startYr} through end of 2024) into each channel. The dashed line marks your goal.`;
+ }else{
+  $('s2t').textContent=egp(S.amount)+' بعد '+nf(years)+' '+(years>2&&years<11?'سنين':'سنة');
+  $('s2s').textContent='لو كنت حطيت المبلغ ده من '+nf(years)+' سنين (بداية '+nf(startYr,0).replace(/٬/g,'')+' لنهاية ٢٠٢٤) في كل اختيار. الخط المنقط هو هدفك.';
+ }
+ const best=ORDER.slice().sort((a,b)=>st[b].real-st[a].real)[0],bestC=ch(best);
+ const hit=ORDER.filter(k=>st[k].final>=S.goal).length;
+ if(isEn()){
+  $('kpis').innerHTML=
+   `<div class="kpi"><small>Highest Real Return (After Inflation)</small><div class="v ${st[best].real>=0?'pos':'neg'}">${pct(st[best].real)}</div><small>${bestC.n}${bestC.real?'':t.estParen}</small></div>`+
+   `<div class="kpi"><small>Needed to Equal Today's Buying Power</small><div class="v">${egp(infFinal)}</div><small>Due to inflation, idle cash loses value</small></div>`+
+   `<div class="kpi"><small>Options That Reached Your Goal</small><div class="v ${hit?'pos':'neg'}">${nf(hit)} of ${nf(ORDER.length)}</div><small>Goal: ${egp(S.goal)}</small></div>`;
+ }else{
+  $('kpis').innerHTML=
+   `<div class="kpi"><small>أعلى عائد حقيقي (بعد التضخم)</small><div class="v ${st[best].real>=0?'pos':'neg'}">${pct(st[best].real)}</div><small>${bestC.n}${bestC.real?'':t.estParen}</small></div>`+
+   `<div class="kpi"><small>الفلوس اللي محتاجها عشان تساوي مبلغك النهارده</small><div class="v">${egp(infFinal)}</div><small>بسبب التضخم، مبلغك لوحده مش كفاية</small></div>`+
+   `<div class="kpi"><small>اختيارات وصّلتك لهدفك</small><div class="v ${hit?'pos':'neg'}">${nf(hit)} من ${nf(ORDER.length)}</div><small>هدفك ${egp(S.goal)}</small></div>`;
+ }
+ $('legend').innerHTML=ORDER.map(k=>{const c=ch(k);return `<button class="lg ${hidden.has(k)?'off':''}" data-k="${k}"><i style="background:${c.c}"></i>${c.n}${c.real?'':' *'}</button>`}).join('')+`<button class="lg ${hidden.has('inf')?'off':''}" data-k="inf"><i style="background:#111"></i>${t.infLegend}</button>`;
+ document.querySelectorAll('#legend .lg').forEach(b=>b.onclick=()=>{const k=b.dataset.k;hidden.has(k)?hidden.delete(k):hidden.add(k);renderCompare()});
+ drawChart(st,ip);
+ const out=ALL.filter(k=>!ORDER.includes(k)),nn=out.filter(k=>CH_BASE[k].sh==='no').length,nd=out.length-nn;
+ if(isEn()){
+  $('shbox').innerHTML=(S.sharia?`<div class="shnote">Sharia filter active: hid ${nf(out.length)} of 7 options (${nf(nn)} non-compliant and ${nf(nd)} product-dependent). Showing ${nf(ORDER.length)} options.</div>`:'')+
+   '<ul class="shl">'+ALL.map(k=>{const c=ch(k);return `<li><b>${c.n}:</b> ${shb(k)} ${c.shn}</li>`}).join('')+'</ul><div class="src">Educational classification by the project team, not a fatwa. Consult a qualified Sharia authority before deciding.</div>';
+  $('chartnote').textContent='* Estimate: based on a stated assumption rather than an actual price series (details in sources). Values in nominal EGP. Latest prices updated Dec 4, 2026.';
+ }else{
+  $('shbox').innerHTML=(S.sharia?`<div class="shnote">فلتر الشريعة شغال: اتشال ${nf(out.length)} من ٧ اختيارات (${nf(nn)} مش متوافقة و${nf(nd)} بيعتمدوا على المنتج). المتبقي ${nf(ORDER.length)}.</div>`:'')+
+   '<ul class="shl">'+ALL.map(k=>{const c=ch(k);return `<li><b>${c.n}:</b> ${shb(k)} ${c.shn}</li>`}).join('')+'</ul><div class="src">تصنيف تعليمي من الفريق، مش فتوى. اسأل جهة شرعية قبل ما تقرر.</div>';
+  $('chartnote').textContent='* تقدير: مبني على افتراض مش على سلسلة أسعار فعلية، التفاصيل في المصادر. الأرقام بالجنيه الاسمي. آخر تحديث للأسعار: ٤ ديسمبر ٢٠٢٦.';
+ }
+ const hdrs=isEn()
+  ?['Option','Ending Value','Annual Return','Real Return (After Inflation)','Volatility (10Y)','Max Drawdown (10Y)']
+  :['الاختيار','فلوسك في الآخر','العائد السنوي','العائد الحقيقي بعد التضخم','التذبذب (١٠ سنين)','أقصى هبوط (١٠ سنين)'];
+ const rows=ORDER.map(k=>{const s=st[k],c=ch(k),m=c.real||k==='tbill'||k==='fund';
+  return `<tr><td class="nm">${ic(k)}<b>${c.n}</b><span class="badge ${c.real?'b-real':'b-ill'}">${c.real?t.bReal:t.bEst}</span>${shb(k)}</td>
+  <td class="n" data-label="${hdrs[1]}">${egp(s.final)}</td><td class="n" data-label="${hdrs[2]}">${pct(s.nom)}</td><td class="n ${s.real>=0?'pos':'neg'}" data-label="${hdrs[3]}">${pct(s.real)}</td>
+  <td class="n" data-label="${hdrs[4]}">${m?pct(s.vol):t.unmeasured}</td><td class="n ${s.dd<-0.05?'neg':''}" data-label="${hdrs[5]}">${m?pct(s.dd):t.unmeasured}</td></tr>`}).join('');
+ $('tbl').innerHTML=`<thead><tr>${hdrs.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
+ if(isEn()){
+  $('method').innerHTML='<p>Annual Return = CAGR (Compound Annual Growth Rate). Real Return = (1 + Return) ÷ (1 + Inflation) − 1. Volatility = standard deviation of annual returns. Max Drawdown = worst peak-to-trough drop across 10 years (2015–2024). Because returns are measured annually, intra-year swings can be larger.</p><ul>'+
+   '<li><b>Inflation:</b> World Bank FP.CPI.TOTL.ZG, Egypt annual consumer price inflation through 2024. Actual data.</li>'+
+   ALL.map(k=>{const c=ch(k);return `<li><b>${c.n}:</b> ${c.src}. ${c.real?'Actual data.':'Estimate.'}</li>`}).join('')+
+   `</ul><p>Latest spot benchmarks: Gold ${nf(DATA.latest.goldUsd,0)} USD/oz, USD ${nf(DATA.latest.usdEgp,2)} EGP (Yahoo Finance, Dec 4, 2026).</p>`;
+  $('lesson2').innerHTML=`<h3>QUICK LESSON: INFLATION</h3><p>Your ${egp(S.amount)} stays the same number on paper, yet after ${fmtYearsInline(years)} you need ${egp(infFinal)} to buy the exact same goods. Any channel earning less than inflation quietly reduces your real purchasing power.</p><div class="q">Always ask yourself: What is the real return after inflation?</div>`;
+ }else{
+  $('method').innerHTML='<p>العائد السنوي = CAGR، أي المعدل السنوي المركب. العائد الحقيقي = (١+العائد)÷(١+التضخم)−١. التذبذب = الانحراف المعياري للعوائد السنوية. أقصى هبوط = أكبر نزول من قمة لقاع على مدى ١٠ سنين (٢٠١٥–٢٠٢٤). عوائد السنين سنوية، فالتذبذب الفعلي خلال السنة أكبر.</p><ul>'+
+   '<li><b>التضخم:</b> البنك الدولي FP.CPI.TOTL.ZG، تضخم أسعار المستهلك في مصر، سنوي، حتى 2024. حقيقي.</li>'+
+   ALL.map(k=>{const c=ch(k);return `<li><b>${c.n}:</b> ${c.src}. ${c.real?'بيانات فعلية.':'تقدير.'}</li>`}).join('')+
+   `</ul><p>آخر أسعار: الذهب ${nf(DATA.latest.goldUsd,0)} دولار للأوقية، والدولار ${nf(DATA.latest.usdEgp,2)} جنيه (ياهو فاينانس، ٤ ديسمبر ٢٠٢٦).</p>`;
+  $('lesson2').innerHTML=`<h3>درس سريع: التضخم</h3><p>مبلغك زي ما هو ${egp(S.amount)} بس بعد ${nf(years)} سنين محتاج ${egp(infFinal)} عشان يشتري نفس الحاجات. أي استثمار عائده أقل من ده معناه إنك بتخسر من غير ما تحس.</p><div class="q">اسأل نفسك دايما: عائده كام بعد التضخم؟</div>`;
+ }
+}
+
+function drawChart(st,ip){
+ const mob=innerWidth<760,W=mob?400:920,H=mob?330:380,pl=mob?52:72,pr=mob?14:20,pt=16,pb=40,N=S.years;
+ const vis=ORDER.filter(k=>!hidden.has(k));
+ let mx=S.goal*1.05;vis.forEach(k=>mx=Math.max(mx,st[k].final));if(!hidden.has('inf'))mx=Math.max(mx,ip[N]);
+ let mn=S.amount;vis.forEach(k=>st[k].path.forEach(v=>mn=Math.min(mn,v)));mn=Math.max(0,mn*0.9);
+ const x=i=>pl+(W-pl-pr)*i/N,y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" direction="ltr" style="direction:ltr;display:block">`;
+ for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4;s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#e6ecea"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#5b6b7b">${short(v)}</text>`}
+ for(let i=0;i<=N;i++){
+  let lbl;
+  if(isEn()){
+   lbl=i===0?'Today':(mob||N>6?`${i}y`:(i===1?'Yr 1':`Yr ${i}`));
+  }else{
+   lbl=i===0?'النهارده':(mob?nf(i)+(i===1?' سنة':' س'):'بعد '+nf(i)+(i===1?' سنة':' سنين'));
+  }
+  s+=`<text x="${x(i)}" y="${H-14}" text-anchor="${i===N?'end':i===0?'start':'middle'}" font-size="12" fill="#5b6b7b">${lbl}</text>`;
+ }
+ const goalLbl=isEn()?`Goal: ${short(S.goal)}`:`هدفك ${short(S.goal)}`;
+ s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(S.goal)}" y2="${y(S.goal)}" stroke="#0a7a52" stroke-dasharray="7 6" stroke-width="2"/><text x="${W-pr}" y="${y(S.goal)-7}" text-anchor="end" font-size="13" font-weight="700" fill="#0a7a52">${goalLbl}</text>`;
+ if(!hidden.has('inf'))s+=`<polyline fill="none" stroke="#111" stroke-width="2" stroke-dasharray="2 4" points="${ip.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+ vis.forEach(k=>{const p=st[k].path,c=CH_BASE[k];s+=`<polyline fill="none" stroke="${c.c}" stroke-width="3.2" stroke-linejoin="round" ${c.real?'':'stroke-dasharray="9 5"'} points="${p.map((v,i)=>x(i)+','+y(v)).join(' ')}"/><circle cx="${x(N)}" cy="${y(p[N])}" r="5" fill="${c.c}"/>`});
+ $('chart').innerHTML=s+'</svg>';
+}
+
+function renderQuiz(){
+ const qs=QS_I18N[S.lang];
+ $('quiz').innerHTML=qs.map((q,i)=>`<div class="qq"><div class="qt">${nf(i+1)}. ${q.t}</div><div class="opts">${q.o.map((o,j)=>`<button class="opt ${S.q[i]===j?'on':''}" data-i="${i}" data-j="${j}">${o}</button>`).join('')}</div></div>`).join('');
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.q[+b.dataset.i]=+b.dataset.j;renderQuiz();save()});
+ const done=S.q.filter(x=>x!==null).length;$('prog').style.width=(done/5*100)+'%';
+ $('go4').style.opacity=done===5?1:.45;
+}
+
+function profile(){
+ const [g,h,r,l,e]=S.q.map(x=>x===null?1:x);
+ const t=(r+1)+(e*0.3)+(h*0.5)+(g===1?-0.4:0);
+ const tol=Math.max(1,Math.min(5,1+(t-1)*1.15));
+ const pk=tol<2.3?'cons':tol<3.6?'bal':'agg';
+ const pMeta=T().personas[pk];
+ const pic=pk==='cons'?'🛡️':pk==='bal'?'⚖️':'🚀';
+ const need=l===0?4:l===1?3:1;
+ const expL=e+1;
+ return {pk,name:pMeta.name,desc:pMeta.desc,ic:pic,tol,need,expL,g,h,l,e,r};
+}
+
+function rank(){
+ const P=profile(),st=S.st;
+ const res=ORDER.map(k=>{const c=CH_BASE[k],s=st[k];
+  const riskFit=1-Math.abs(c.risk-P.tol)/4;
+  const liqFit=c.liq>=P.need?1:0.25;
+  const hz=S.years>=c.minH?1:0.2;
+  const ex=c.cx<=P.expL?1:0.4;
+  const rn=Math.max(0,Math.min(1,(s.real+0.05)/0.25));
+  const sc=40*riskFit+20*liqFit+15*hz+10*ex+15*rn;
+  return {k,sc,riskFit,liqFit,hz,ex,rn};
+ }).sort((a,b)=>b.sc-a.sc);
+ return {P,res};
+}
+
+function copyText(t){const done=()=>toast(T().toastCopy);try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();done()}}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+
+function renderMatch(){
+ const t=T(),{P,res}=rank();S.res=res;S.P=P;
+ if(isEn()){
+  $('profile').innerHTML=`<div class="ic">${P.ic}</div><div><h2>You are a ${P.name} Investor</h2><p>${P.desc}</p></div>`;
+  $('s4s').textContent=(S.sharia?`Sharia filter active: showing ${nf(ORDER.length)} compliant options only. `:'')+'Ranked by how well each option matches your investor profile, timeline, goal, and liquidity needs — then by real return after inflation.';
+ }else{
+  $('profile').innerHTML=`<div class="ic">${P.ic}</div><div><h2>إنت مستثمر ${P.name}</h2><p>${P.desc}</p></div>`;
+  $('s4s').textContent=(S.sharia?'فلتر الشريعة شغال: بنعرض '+nf(ORDER.length)+' اختيارات متوافقة بس. ':'')+'الترتيب حسب توافق كل اختيار مع شخصيتك ومدتك وهدفك وحاجتك للسيولة، وبعدين عائده الحقيقي.';
+ }
+ $('rank').innerHTML=res.map((r,i)=>{const c=ch(r.k);return `<div class="rk ${i===0?'top1':''}"><div class="no">${nf(i+1)}</div><div>${ic(r.k)}<b>${c.n}</b>${c.real?'':`<span class="badge b-ill">${t.bEst}</span>`}${shb(r.k)}</div><div class="bar"><div style="width:${Math.round(r.sc)}%"></div></div><div><b>${pct(Math.round(r.sc)/100,0)}</b></div></div>`}).join('');
+ const top=res[0],k=top.k,c=ch(k),s=S.st[k],sec=res[1],secC=ch(sec.k);
+ S.last={k,pk:P.pk,a:S.amount,g:S.goal,y:S.years,real:s.real};save();
+ const acts=ACT_I18N[S.lang][k];
+ if(isEn()){
+  const goalTxt=s.final>=S.goal
+   ?`Based on historical figures, it would have reached your goal (${egp(s.final)}).`
+   :`However, based on historical figures, it would have reached ${egp(s.final)} toward your ${egp(S.goal)} goal — meaning you would need a larger amount or longer horizon.`;
+  $('pick').innerHTML=`<h3>${ic(k)}Best Match for You: ${c.n}</h3>
+   <p style="font-size:19px;margin:0">${c.why} Its real return after inflation over the past ${fmtYearsInline(S.years)} was <b class="${s.real>=0?'pos':'neg'}">${pct(s.real)}</b> per year. ${goalTxt}</p>
+   <div class="two"><div class="y"><b>Why we matched it:</b><br>Fits a ${P.name} profile, ${top.liqFit===1?'offers liquidity roughly when you need it':'though double-check your liquidity needs'}, ${top.hz===1?'and suits your chosen horizon':'though your horizon is shorter than ideal for it'}.</div>
+   <div class="t"><b>The trade-off you pay:</b><br>${c.tr}</div></div>
+   <div class="act"><b style="font-size:18px">Practical Next Steps</b><ol>${acts.map(x=>'<li>'+x+'</li>').join('')}</ol><button class="btn sec sm" id="copyres">Copy My Summary</button></div>
+   <p class="src">Runner-up option: ${secC.n}. ${c.real?'':'Note: figures for this option are assumption-based estimates. '}Qualitative traits (liquidity, complexity, minimum horizon) are educational estimates by the team. ${c.ticket?'Minimum to start: '+c.ticket+'.':''}</p>`;
+ }else{
+  const goalTxt=s.final>=S.goal
+   ?`وفي أرقام السنين اللي فاتت كان هيوصّلك لهدفك (${egp(s.final)}).`
+   :`بس في أرقام السنين اللي فاتت كان هيوصّلك لـ ${egp(s.final)} من هدفك ${egp(S.goal)}، يعني محتاج تزوّد المبلغ أو المدة.`;
+  $('pick').innerHTML=`<h3>${ic(k)}أحسن اختيار ليك: ${c.n}</h3>
+   <p style="font-size:19px;margin:0">${c.why} العائد الحقيقي بعد التضخم في ${nf(S.years)} سنين اللي فاتت كان <b class="${s.real>=0?'pos':'neg'}">${pct(s.real)}</b> في السنة. ${goalTxt}</p>
+   <div class="two"><div class="y"><b>ليه رشحناه؟</b><br>مناسب لشخصية ${P.name}، ${top.liqFit===1?'وبيتباع في الوقت اللي تحتاجه تقريبا':'بس راجع حاجتك للسيولة'}، ${top.hz===1?'والمدة اللي اخترتها مناسبة له':'بس المدة قصيرة عليه'}.</div>
+   <div class="t"><b>الثمن اللي هتدفعه:</b><br>${c.tr}</div></div>
+   <div class="act"><b style="font-size:18px">الخطوة الجاية</b><ol>${acts.map(x=>'<li>'+x+'</li>').join('')}</ol><button class="btn sec sm" id="copyres">انسخ ملخص نتيجتي</button></div>
+   <p class="src">الاختيار التاني: ${secC.n}. ${c.real?'':'تنبيه: أرقام الاختيار ده تقديرية. '}الخصائص النوعية (سيولة، تعقيد، أقل مدة) تقدير تعليمي من الفريق. ${c.ticket?'أقل مبلغ للبدء: '+c.ticket+'.':''}</p>`;
+ }
+}
+
+function renderLesson(){
+ const k=S.res[0].k,L=LESSON_I18N[S.lang][k],s=S.st[k],c=ch(k);
+ $('lesson5').innerHTML=`<h3>${L[0]}</h3><p>${L[1]}</p><div class="q">${L[2]}</div>`;
+ const real=ORDER.filter(x=>CH_BASE[x].real).sort((a,b)=>S.st[b].real-S.st[a].real);
+ const hi=real[0],lo=real[real.length-1];
+ if(isEn()){
+  $('recap').innerHTML=`<b style="font-size:19px">Your Journey Recap</b><p style="margin:8px 0 0;font-size:17px">You started with ${egp(S.amount)} aiming for ${egp(S.goal)} over ${fmtYearsInline(S.years)}. Your profile: <b>${S.P.name}</b>. Top match: <b>${c.n}</b> with a historical real return of ${pct(s.real)} per year. Among actual market data series, the highest real return was ${ch(hi).n} (${pct(S.st[hi].real)}) and the lowest was ${ch(lo).n} (${pct(S.st[lo].real)}). Diversifying across more than one channel is what reduces overall risk.</p>`;
+ }else{
+  $('recap').innerHTML=`<b style="font-size:19px">ملخص رحلتك</b><p style="margin:8px 0 0;font-size:17px">بدأت بـ ${egp(S.amount)} وهدفك ${egp(S.goal)} بعد ${nf(S.years)} سنين. شخصيتك: <b>${S.P.name}</b>. رشحنالك: <b>${c.n}</b> بعائد حقيقي ${pct(s.real)} في السنة. أعلى عائد حقيقي بين البيانات الحقيقية كان ${ch(hi).n} (${pct(S.st[hi].real)}) وأقلها ${ch(lo).n} (${pct(S.st[lo].real)}). التنويع بين أكتر من اختيار هو اللي بيقلل المخاطرة.</p>`;
+ }
+}
+
+function renderSteps(){
+ const names=T().names;
+ $('steps').innerHTML=names.map((n,i)=>`<button class="${S.step===i+1?'on':S.step>i+1?'done':''}" data-go="${i+1}"><b>${nf(i+1)}</b>${n}</button>`).join('');
+}
+
+function save(){try{localStorage.setItem('geebak',JSON.stringify({lang:S.lang,a:S.amount,g:S.goal,y:S.years,sh:S.sharia,q:S.q,last:S.last||null,seen:1}))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem('geebak')||'null')}catch(e){return null}}
+
+function renderLast(){
+ const L=S.last;
+ if(!L||!CH_BASE[L.k]){$('lastbox').innerHTML='';return}
+ const pk=personaKey(L.pk||L.p),pName=T().personas[pk].name,cName=ch(L.k).n;
+ if(isEn()){
+  $('lastbox').innerHTML=`<div class="lastc"><div><small>Your Last Result</small><b>${cName}</b> · ${pName} Investor<small>${egp(L.a)} toward ${egp(L.g)} in ${fmtYearsInline(L.y)}</small></div><div><button class="btn sm" id="seeLast">View Result</button> <button class="btn sec sm" id="clearAll">Start Fresh</button></div></div>`;
+ }else{
+  $('lastbox').innerHTML=`<div class="lastc"><div><small>آخر نتيجة ليك</small><b>${cName}</b> · مستثمر ${pName}<small>${egp(L.a)} لهدف ${egp(L.g)} في ${nf(L.y)} سنين</small></div><div><button class="btn sm" id="seeLast">شوف النتيجة</button> <button class="btn sec sm" id="clearAll">ابدأ من جديد</button></div></div>`;
+ }
+ $('seeLast').onclick=()=>go(4);
+ $('clearAll').onclick=()=>{try{localStorage.removeItem('geebak')}catch(e){}S.q=[null,null,null,null,null];S.last=null;save();renderLast();toast(T().toastClear)};
+}
+
+function applyStaticText(){
+ const t=T();
+ document.documentElement.lang=S.lang;
+ document.documentElement.dir=isEn()?'ltr':'rtl';
+ document.title=t.title;
+ $('logoBox').innerHTML=isEn()?'<i>G</i><span>Geebak</span>':'<i>ج</i><span>جيبك</span><small>Geebak</small>';
+ $('aboutBtn').textContent=t.aboutBtn;
+ $('langLbl').textContent=t.langLbl;
+ $('w1Ic').textContent=t.w1Ic;
+ $('w1Title').textContent=t.w1Title;
+ $('w1Sub').textContent=t.w1Sub;
+ $('w1F1').textContent=t.w1F1;
+ $('w1F2').textContent=t.w1F2;
+ $('w1F3').textContent=t.w1F3;
+ $('w1Next').textContent=t.w1Next;
+ $('w2Title').textContent=t.w2Title;
+ $('w2Sub').textContent=t.w2Sub;
+ $('w2F1').innerHTML=t.w2F1;
+ $('w2F2').innerHTML=t.w2F2;
+ $('w2F3').innerHTML=t.w2F3;
+ $('w2Back').textContent=t.w2Back;
+ $('start').textContent=t.start;
+ $('abTitle').textContent=t.abTitle;
+ $('abSub').textContent=t.abSub;
+ $('abBody').innerHTML=t.abBody;
+ $('aboutback').textContent=t.aboutback;
+ $('s1Title').textContent=t.s1Title;
+ $('s1Sub').textContent=t.s1Sub;
+ $('lblAmt').textContent=t.lblAmt;
+ $('cur1').textContent=t.cur;
+ $('cur2').textContent=t.cur;
+ $('lblYrs').textContent=t.lblYrs;
+ $('yrsRange').textContent=t.yrsRange;
+ $('lblGoal').textContent=t.lblGoal;
+ $('lblSharia').textContent=t.lblSharia;
+ $('go2').textContent=t.go2;
+ $('s1Foot').textContent=t.s1Foot;
+ $('methSum').textContent=t.methSum;
+ $('s2Back').textContent=t.s2Back;
+ $('s2Next').textContent=t.s2Next;
+ $('s3Title').textContent=t.s3Title;
+ $('s3Sub').textContent=t.s3Sub;
+ $('s3Back').textContent=t.s3Back;
+ $('go4').textContent=t.go4;
+ $('s4Title').textContent=t.s4Title;
+ $('s4Back').textContent=t.s4Back;
+ $('s4Next').textContent=t.s4Next;
+ $('s5Title').textContent=t.s5Title;
+ $('s5Sub').textContent=t.s5Sub;
+ $('s5Back').textContent=t.s5Back;
+ $('restart').textContent=t.restart;
+ $('s5Foot').textContent=t.s5Foot;
+}
+
+function setLang(lang){
+ S.lang=lang==='en'?'en':'ar';
+ applyStaticText();
+ chips();
+ readInputs();
+ applyFilter();
+ renderLast();
+ renderSteps();
+ if(S.screen===2)renderCompare();
+ else if(S.screen===3)renderQuiz();
+ else if(S.screen===4&&!S.q.includes(null)){renderCompare();renderMatch()}
+ else if(S.screen===5&&!S.q.includes(null)){renderCompare();renderMatch();renderLesson()}
+ bind();
+ save();
+}
+
+let prevStep='w1';
+function go(n){
+ const isW=typeof n==='string';
+ if(!isW){
+  if(n>=2){readInputs();S.sharia=$('sharia').checked;applyFilter();
+   if(S.goal<=S.amount){$('goalbox').classList.add('bad');toast(T().toastGoal);n=1}}
+  if(n===2)renderCompare();
+  if(n===3)renderQuiz();
+  if(n>=4){if(S.q.includes(null)){toast(T().toastQuiz);n=3;renderQuiz()}else{renderCompare();renderMatch();if(n===5)renderLesson()}}
+  if(n===1){$('goalbox').classList.remove('bad');renderLast()}
+  S.step=n;prevStep=n;
+ }else if(n!=='about'){
+  prevStep=n;
+ }
+ S.screen=n;
+ document.body.dataset.mode=(isW&&n!=='about')?'w':'app';
+ document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===(isW?n:'s'+n)));
+ renderSteps();bind();window.scrollTo(0,0);if(!isW)save();
+}
+
+function bind(){
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const v=b.dataset.go;go(isNaN(v)?v:+v)});
+ const c=$('copyres');
+ if(c)c.onclick=()=>{
+  const L=S.last,pk=personaKey(L.pk||L.p),pName=T().personas[pk].name,cName=ch(L.k).n;
+  if(isEn()){
+   copyText(`Geebak - My Result Summary\nStarting Amount: ${egp(L.a)}\nGoal: ${egp(L.g)} in ${fmtYearsInline(L.y)}\nInvestor Profile: ${pName}\nTop Match: ${cName} (Historical real return ${pct(L.real)}/yr)\nEducational tool — not investment advice.`);
+  }else{
+   copyText('جيبك - ملخص نتيجتي\nالمبلغ: '+egp(L.a)+'\nالهدف: '+egp(L.g)+' في '+nf(L.y)+' سنين\nشخصيتي: '+pName+'\nالاختيار المرشح: '+cName+' (عائد حقيقي '+pct(L.real)+' في السنة)\nتعليمي مش نصيحة استثمارية.');
+  }
+ };
+}
+
+$('langBtn').onclick=()=>setLang(isEn()?'ar':'en');
+['amount','goal'].forEach(i=>$(i).addEventListener('input',()=>{$('goalbox').classList.remove('bad');readInputs();save()}));
+$('years').addEventListener('input',()=>{readInputs();save()});
+$('sharia').addEventListener('change',()=>{S.sharia=$('sharia').checked;save()});
+$('go2').onclick=()=>go(2);
+$('go4').onclick=()=>go(4);
+$('start').onclick=()=>{save();go(1)};
+$('aboutback').onclick=()=>go(prevStep||1);
+$('restart').onclick=()=>{S.q=[null,null,null,null,null];go(1)};
+window.addEventListener('resize',()=>{if(S.screen===2&&S.st)drawChart(S.st,inflPath())});
+
+(function(){
+ const p=new URLSearchParams(location.hash.slice(1));
+ const hasH=[...p.keys()].length>0;
+ const sv=hasH?null:load();
+ if(sv){
+  if(sv.lang)S.lang=sv.lang==='en'?'en':'ar';
+  if(sv.a)$('amount').value=sv.a;
+  if(sv.g)$('goal').value=sv.g;
+  if(sv.y)$('years').value=sv.y;
+  $('sharia').checked=!!sv.sh;
+  S.q=sv.q||S.q;
+  S.last=sv.last;
+ }
+ if(p.get('lang'))S.lang=p.get('lang')==='en'?'en':'ar';
+ if(p.get('a'))$('amount').value=p.get('a');
+ if(p.get('g'))$('goal').value=p.get('g');
+ if(p.get('y'))$('years').value=p.get('y');
+ if(p.get('sh'))$('sharia').checked=p.get('sh')!=='0';
+ if(p.get('q'))S.q=p.get('q').split(',').map(Number);
+ applyStaticText();
+ chips();
+ readInputs();
+ S.sharia=$('sharia').checked;
+ applyFilter();
+ if(p.get('last')){S.last={k:'gold',pk:'bal',a:100000,g:500000,y:4,real:0.218}}
+ const st=p.get('s');
+ go(st?(isNaN(st)?st:+st):(sv?1:'w1'));
+})();
+</script>
+</body></html>
