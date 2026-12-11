@@ -2,13 +2,22 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2a3d">
+<meta name="description" content="جيبك | أداة تعليمية لمقارنة قنوات الادخار والاستثمار في مصر بعد التضخم">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="جيبك">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
 <title>جيبك | Geebak</title>
 <style>
 :root{--ink:#0b1b2b;--ink2:#5b6b7b;--bg:#f4f7f6;--card:#fff;--g:#0f9d6b;--g2:#0a7a52;--gold:#d9a521;--red:#d6455d;--line:#e3e9e7;--navy:#0b2a3d}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,"DejaVu Sans",Arial,sans-serif;line-height:1.7}
-header{background:linear-gradient(135deg,#0b2a3d,#0b4a45);color:#fff;padding:18px 24px 0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,"DejaVu Sans",Arial,sans-serif;line-height:1.7;-webkit-tap-highlight-color:transparent}
+header{background:linear-gradient(135deg,#0b2a3d,#0b4a45);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 24px 0}
 .top{max-width:1040px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800}
 .logo i{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#2ee6a6,#0f9d6b);display:grid;place-items:center;color:#06281c;font-style:normal;font-size:22px}
@@ -18,13 +27,21 @@ header{background:linear-gradient(135deg,#0b2a3d,#0b4a45);color:#fff;padding:18p
 .tag:hover{background:rgba(255,255,255,.22)}
 .tag.langbtn{background:rgba(46,230,166,.18);border-color:rgba(46,230,166,.45);color:#eafff7;font-weight:700}
 .tag.langbtn:hover{background:rgba(46,230,166,.28)}
+.tag.instbtn{background:linear-gradient(135deg,#2ee6a6,#0f9d6b);border-color:transparent;color:#06281c;font-weight:800}
+.tag.instbtn:hover{filter:brightness(1.06)}
+.tag[hidden],.pwa-modal[hidden]{display:none!important}
+.pwa-modal{position:fixed;inset:0;background:rgba(11,27,43,.62);display:grid;place-items:center;padding:20px;z-index:20}
+.pwa-box{background:#fff;color:var(--ink);border-radius:22px;max-width:420px;width:100%;padding:22px 24px;box-shadow:0 18px 48px rgba(0,0,0,.28)}
+.pwa-box h3{margin:0 0 8px;font-size:20px;color:var(--navy)}
+.pwa-box ol{margin:8px 0 18px;padding-inline-start:22px;font-size:15px;color:#2c3e50}
+.pwa-box li{margin:6px 0}
 .tag svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .steps{max-width:1040px;margin:18px auto 0;display:flex;gap:6px}
 .steps button{flex:1;background:none;border:0;color:#9fc4bb;padding:12px 4px 14px;font:inherit;font-size:14px;border-bottom:4px solid rgba(255,255,255,.15);cursor:pointer}
 .steps button b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.15);margin-inline-end:6px;font-size:12px}
 .steps button.on{color:#fff;border-color:#2ee6a6}.steps button.on b{background:#2ee6a6;color:#06281c}
 .steps button.done{color:#d6efe7;border-color:#1a8a68}
-main{max-width:1040px;margin:26px auto 60px;padding:0 20px}
+main{max-width:1040px;margin:26px auto 60px;padding:0 20px env(safe-area-inset-bottom,0px)}
 .screen{display:none}.screen.on{display:block}
 h1{font-size:34px;line-height:1.35;margin:0 0 6px}
 h2{font-size:26px;margin:0 0 4px}
@@ -110,7 +127,7 @@ details{margin-top:14px;font-size:14px;color:var(--ink2)}summary{cursor:pointer;
 body[data-mode=w] .steps{display:none}body[data-mode=w] header{padding-bottom:18px}
 .about h3{margin:22px 0 4px;font-size:19px}.about p,.about li{font-size:16px;color:#2c3e50}
 @media(max-width:760px){
- header{padding:14px 14px 0}.logo{font-size:22px}.tag{font-size:12px;padding:4px 10px}.steps{margin-top:10px}.steps button{padding:8px 2px 10px;font-size:0}.steps button.on{font-size:12px}.steps button b{display:inline-grid;margin:0}.steps button.on b{margin-inline-end:5px}
+ header{padding:calc(14px + env(safe-area-inset-top,0px)) 14px 0}.logo{font-size:22px}.tag{font-size:12px;padding:4px 10px}.steps{margin-top:10px}.steps button{padding:8px 2px 10px;font-size:0}.steps button.on{font-size:12px}.steps button b{display:inline-grid;margin:0}.steps button.on b{margin-inline-end:5px}
  main{margin-top:16px;padding:0 14px}h1{font-size:25px}h2{font-size:22px}.sub{font-size:15px}.hero{padding:26px 20px}.hero h1{font-size:28px}
  .inp input{font-size:28px}.big{font-size:34px}.btn{padding:14px 22px;font-size:17px}.nav{flex-direction:column-reverse}.nav .btn{width:100%}
  .kpi .v{font-size:25px}.kpis{gap:10px}.goalbox{font-size:16px}
@@ -130,6 +147,10 @@ body[data-mode=w] .steps{display:none}body[data-mode=w] header{padding-bottom:18
  <div class="top">
   <div class="logo" id="logoBox"><i>ج</i><span>جيبك</span><small>Geebak</small></div>
   <div class="hdr-actions">
+   <button class="tag instbtn" id="installBtn" type="button" hidden>
+    <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+    <span id="installLbl">تثبيت التطبيق</span>
+   </button>
    <button class="tag" id="aboutBtn" data-go="about">عن جيبك</button>
    <button class="tag langbtn" id="langBtn" type="button" aria-label="Switch language">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
@@ -168,6 +189,13 @@ body[data-mode=w] .steps{display:none}body[data-mode=w] header{padding-bottom:18
 </section>
 
 <div class="toast" id="toast"></div>
+<div class="pwa-modal" id="pwaModal" hidden role="dialog" aria-modal="true" aria-labelledby="pwaTitle">
+ <div class="pwa-box">
+  <h3 id="pwaTitle">ثبّت تطبيق جيبك على موبايلك</h3>
+  <ol id="pwaSteps"></ol>
+  <button class="btn sm" id="pwaClose" type="button" style="width:100%">فهمت</button>
+ </div>
+</div>
 
 <section class="screen" id="s1">
  <h1 id="s1Title">فلوسك شغالة ولا نايمة؟</h1>
@@ -355,6 +383,11 @@ const UI={
   title:'جيبك | Geebak',
   aboutBtn:'عن جيبك',
   langLbl:'English',
+  installLbl:'تثبيت التطبيق',
+  pwaTitle:'ثبّت تطبيق جيبك على الآيفون',
+  pwaSteps:'<li>اضغط على زر <b>المشاركة (Share)</b> في أسفل متصفح Safari.</li><li>اختار <b>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</b>.</li><li>اضغط <b>إضافة (Add)</b> وهيفتح معاك كأبلكيشن كامل بدون نت!</li>',
+  pwaClose:'فهمت',
+  toastInstalled:'تم تثبيت تطبيق جيبك بنجاح!',
   names:['حدد هدفك','قارن','شخصيتك','الترشيح','الدرس'],
   w1Ic:'ج',
   w1Title:'أهلا بيك في جيبك',
@@ -422,6 +455,11 @@ const UI={
   title:'Geebak | جيبك',
   aboutBtn:'About Geebak',
   langLbl:'العربية',
+  installLbl:'Install App',
+  pwaTitle:'Install Geebak on iPhone',
+  pwaSteps:'<li>Tap the <b>Share</b> icon at the bottom of Safari.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b> to launch Geebak fullscreen — even offline!</li>',
+  pwaClose:'Got it',
+  toastInstalled:'Geebak app installed!',
   names:['Set Goal','Compare','Your Profile','Top Match','Lesson'],
   w1Ic:'G',
   w1Title:'Welcome to Geebak',
@@ -766,6 +804,10 @@ function applyStaticText(){
  $('logoBox').innerHTML=isEn()?'<i>G</i><span>Geebak</span>':'<i>ج</i><span>جيبك</span><small>Geebak</small>';
  $('aboutBtn').textContent=t.aboutBtn;
  $('langLbl').textContent=t.langLbl;
+ $('installLbl').textContent=t.installLbl;
+ $('pwaTitle').textContent=t.pwaTitle;
+ $('pwaSteps').innerHTML=t.pwaSteps;
+ $('pwaClose').textContent=t.pwaClose;
  $('w1Ic').textContent=t.w1Ic;
  $('w1Title').textContent=t.w1Title;
  $('w1Sub').textContent=t.w1Sub;
@@ -899,6 +941,42 @@ window.addEventListener('resize',()=>{if(S.screen===2&&S.st)drawChart(S.st,inflP
  if(p.get('last')){S.last={k:'gold',pk:'bal',a:100000,g:500000,y:4,real:0.218}}
  const st=p.get('s');
  go(st?(isNaN(st)?st:+st):(sv?1:'w1'));
+})();
+
+(function(){
+ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{})});
+ }
+ const btn=$('installBtn'),modal=$('pwaModal'),closeBtn=$('pwaClose');
+ const isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ const isIos=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ let deferredPrompt=null;
+ if(!isStandalone&&isIos&&btn){btn.hidden=false}
+ window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  if(!isStandalone&&btn)btn.hidden=false;
+ });
+ if(btn){
+  btn.onclick=async()=>{
+   if(deferredPrompt){
+    deferredPrompt.prompt();
+    try{const res=await deferredPrompt.userChoice;if(res&&res.outcome==='accepted')btn.hidden=true}catch(e){}
+    deferredPrompt=null;
+   }else if(modal){
+    modal.hidden=false;
+   }
+  };
+ }
+ if(closeBtn&&modal){
+  closeBtn.onclick=()=>{modal.hidden=true};
+  modal.onclick=e=>{if(e.target===modal)modal.hidden=true};
+ }
+ window.addEventListener('appinstalled',()=>{
+  if(btn)btn.hidden=true;
+  deferredPrompt=null;
+  toast(T().toastInstalled);
+ });
 })();
 </script>
 </body></html>
