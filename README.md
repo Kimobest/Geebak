@@ -54,8 +54,7 @@ Geebak explicitly distinguishes verified market time series (**Actual Data** / s
 ```text
 .
 ├── Geebak.html   # Complete bilingual (Arabic/English) single-file web application
-├── Geebak.pptx   # 9-slide FinYology presentation with verified market data & UI screenshots
-├── vercel.json   # Vercel rewrite routing `/` to `/Geebak.html`
+├── Geebak_Presentation.pptx   # 9-slide FinYology presentation with verified market data & UI screenshots
 └── README.md     # Project documentation
 ```
 
